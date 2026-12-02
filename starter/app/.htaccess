@@ -1,0 +1,9 @@
+# Not web content. The root .htaccess blocks this directory too; this file
+# keeps it blocked if the rewrite rules are lost or mod_rewrite is off.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Polaris\Deploy\DeployConfig;
 use Polaris\Deploy\Packager;
 use Polaris\Deploy\RemoteRunner;
+use Polaris\Deploy\SiteBuilder;
 use RuntimeException;
 
 /**
@@ -251,6 +252,54 @@ final class DeployTest extends TestCase
         $zip->close();
 
         return $contents;
+    }
+
+    public function testTheMigrationRunnerBootsWithTheSiteConfiguration(): void
+    {
+        $script = RemoteRunner::build(['0001_core.sql' => 'SELECT 1;'], 'tok');
+
+        // A site's settings.php only holds overrides; without .env and the
+        // kernel defaults the runner had no database to connect to.
+        $env = (int) strpos($script, 'Env::load(');
+        $defaults = (int) strpos($script, '/config/defaults.php');
+        $database = (int) strpos($script, 'new Polaris\\Support\\Database(');
+
+        $this->assertGreaterThan(0, $env, 'The runner must load the site .env.');
+        $this->assertGreaterThan(0, $defaults, 'The runner must merge the kernel defaults.');
+        $this->assertLessThan($database, $env);
+        $this->assertLessThan($database, $defaults);
+        $this->assertStringContainsString('Config::merge(', $script);
+    }
+
+    public function testPrivateDirectoriesOfAReleaseDenyAllRequests(): void
+    {
+        foreach (['app', 'database', 'vendor', 'assets', 'config'] as $directory) {
+            mkdir($this->work . '/' . $directory, 0775, true);
+        }
+
+        // A site that ships its own rules keeps them.
+        file_put_contents($this->work . '/config/.htaccess', '# mine');
+
+        $written = SiteBuilder::protectPrivateDirectories($this->work);
+
+        $this->assertSame(['app', 'database', 'vendor'], $written);
+        $this->assertStringContainsString('Require all denied', (string) file_get_contents($this->work . '/database/.htaccess'));
+        $this->assertSame('# mine', file_get_contents($this->work . '/config/.htaccess'));
+        $this->assertFileDoesNotExist($this->work . '/assets/.htaccess', 'Public assets must stay reachable.');
+    }
+
+    public function testTheRootRulesRefuseSqlAndSecretsWithoutModRewrite(): void
+    {
+        foreach ([dirname(__DIR__) . '/.htaccess', dirname(__DIR__) . '/starter/.htaccess'] as $file) {
+            $rules = (string) file_get_contents($file);
+
+            $this->assertMatchesRegularExpression('/<FilesMatch "[^"]*\bsql\b[^"]*\benv\b[^"]*">/', $rules, $file);
+            $this->assertStringContainsString('MANIFEST\.json', $rules, $file);
+        }
+
+        foreach (['app', 'config', 'database', 'resources', 'var'] as $directory) {
+            $this->assertFileExists(dirname(__DIR__) . '/starter/' . $directory . '/.htaccess');
+        }
     }
 
     private function remove(string $directory): void

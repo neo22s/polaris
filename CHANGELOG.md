@@ -4,6 +4,31 @@ All notable changes to Polaris are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **The deploy migration runner connects to the database.** The generated
+  script read only the site's `config/settings.php`, which holds overrides and
+  usually no `db` key, so every remote migration failed with
+  `Database::__construct(): ... null given`. It now loads `.env` and merges the
+  kernel defaults first, exactly like `bin/migrate.php`. Found deploying a real
+  site to Hostinger.
+- **A runner that removed itself is not a failed deploy.** The runner deletes
+  itself before doing anything, so the client-side `ftp_delete` that follows
+  always failed and every deploy ended with "Delete … manually" and no
+  baseline. A missing file now counts as removed.
+
+### Security
+
+- **Private files are refused even without mod_rewrite.** The root `.htaccess`
+  (kernel and starter) adds a `FilesMatch` deny for `.sql`, `.env`, `.twig`,
+  `.log`, `.lock`, `.neon` and friends plus `MANIFEST.json`, independent of the
+  rewrite rules. The starter ships a deny-all `.htaccess` in `app/`, `bin/`,
+  `config/`, `database/`, `resources/`, `tests/`, `themes/` and `var/`, and
+  `SiteBuilder` writes one into every private directory of a release
+  (including `kernel/` and `vendor/`) that does not have its own.
+
 ## [0.2.4] - 2026-11-20
 
 ### Changed
