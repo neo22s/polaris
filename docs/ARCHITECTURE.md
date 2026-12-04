@@ -120,6 +120,11 @@ with the file mtime, so a deploy always busts the browser cache.
 locales. Lookup merges the kernel files and the application files (application
 wins), then the database overrides (admin edits win over both).
 
+The overrides are read through the file cache and invalidated on write, and
+loading is lazy: a route that never translates does not touch the database, and
+a rendered page reads the overrides from `var/cache` instead of opening a
+connection per request.
+
 For a request the locale is chosen by, highest priority first:
 
 1. the URL prefix (`/es/faq`),

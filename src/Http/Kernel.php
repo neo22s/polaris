@@ -184,6 +184,12 @@ final class Kernel
                 (string) $settings['cache']['path'],
                 (bool) $settings['cache']['enabled'],
             ),
+            // Read-through cache for the admin overrides: a page must not open
+            // a database connection just to translate its layout.
+            TranslationRepository::class => static fn (ContainerInterface $c): TranslationRepository => new TranslationRepository(
+                $c->get(Database::class),
+                $c->get(Cache::class),
+            ),
 
             // Admin-edited translations sit on top of the language files.
             // Application strings win over kernel strings, so a site can
