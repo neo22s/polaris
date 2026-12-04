@@ -4,7 +4,16 @@ All notable changes to Polaris are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.5] - 2026-12-04
+
+### Performance
+
+- **Translation overrides are loaded lazily and cached.** `setLocale()` no
+  longer queries the database; the first `trans()` or `has()` loads the locale,
+  and `TranslationRepository` reads the overrides through the file cache,
+  invalidating on every write. On the benchmark host this removed a new MySQL
+  connection plus a `SELECT` from every request (~3.8 ms median, p90 ~10 ms),
+  including routes that never translate.
 
 ### Fixed
 

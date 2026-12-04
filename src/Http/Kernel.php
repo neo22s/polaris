@@ -62,7 +62,7 @@ use Twig\Environment;
  */
 final class Kernel
 {
-    public const VERSION = '0.2.4';
+    public const VERSION = '0.2.5';
 
     /**
      * @param string $root Site root (the directory holding index.php).
