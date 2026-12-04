@@ -1,0 +1,4 @@
+app,scenario,concurrency,reps,rps,rps_min,rps_max,rpm,avg_ms,p50,p90,p99,cpu_pct,errors,non2xx
+laravel,health,10,3,128.2,78.6,157.7,7692,150.65,70.71,310.6,1420.0,172.7,0,0
+laravel,items,10,3,78.8,43.2,91.0,4728,199.89,97.97,546.7,1370.0,171.4,0,0
+laravel,page,10,3,50.8,22.9,82.6,3048,227.52,128.67,760.02,1700.0,143.2,0,0

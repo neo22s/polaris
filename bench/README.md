@@ -327,6 +327,11 @@ The benchmark is only useful if these stay true:
 - **File sessions and file cache.** Both Polaris and Laravel were configured
   with file-backed sessions/cache to keep the comparison about the framework.
   A production site with Redis will move those costs elsewhere.
+- **`wrk` sends no cookies.** Every request creates a new PHP session, so
+  `/health` measures session file creation as much as the kernel. The directory
+  grows during the run and penalises Polaris (which has a session) against raw
+  and Slim (which do not). Use a returning-user cookie or a sessionless variant
+  for a kernel-only comparison; see the controlled A/B in `RESULTS.md`.
 - **No opcache preloading, no JIT.** Deliberate, for reproducibility.
 - **Laravel and Symfony are resolved by Composer at setup time.** The version
   you get may not be the version in `RESULTS.md`. Use `versions.txt`.

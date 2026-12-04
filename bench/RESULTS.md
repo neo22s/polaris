@@ -291,6 +291,38 @@ What remains is the session (`session_start` + file write on every request,
 and locale are why the session exists, so removing it outright would turn
 Polaris into a micro-framework.
 
+### Post-fix rerun — 2026-12-04 23:25
+
+Full sequential protocol, quiet host (load 1.52), Polaris sessions and cache
+cleared first:
+
+| Polaris | Before | After |
+|---|---:|---:|
+| `/health` | 293.5 | 222.3 |
+| `/items` | 254.6 | 197.3 |
+| `/page` | 188.8 | 165.7 |
+
+The end-to-end numbers did **not** improve, and the reason is the benchmark,
+not the fix: `wrk` sends no cookies, so every request creates a new PHP session.
+The session directory grew to **34,255 files** during the Polaris block. Raw and
+Slim have no session and improved in the same run (+123 % and +16 % on
+`/health`), so the host was not slower; the Polaris `/health` number is
+measuring session file I/O, not the kernel.
+
+Controlled A/B on the same FPM, **sessions disabled in both variants**, c=10,
+3 runs each:
+
+| Polaris `/health` | RPS median | p50 |
+|---|---:|---:|
+| pre-fix (`b9ac287`, eager + SELECT) | 257.9 | 29.1 ms |
+| fixed (lazy + cached) | **451.6** | **14.9 ms** |
+
+**+75 % RPS and −49 % p50** from the fix alone. Combined with the 0-query result
+and the CLI handler going from 4.17–8.83 ms to 0.55 ms, the change does what it
+was supposed to do. The full `/health` benchmark needs a returning-user cookie,
+or sessions disabled across all apps, before it can be used to compare kernels;
+until then, treat its Polaris numbers as a session worst case.
+
 ## What this does not prove
 
 - **It is not a capacity number for production.** One host, loopback, no TLS,
