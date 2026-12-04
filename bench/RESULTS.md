@@ -323,6 +323,42 @@ was supposed to do. The full `/health` benchmark needs a returning-user cookie,
 or sessions disabled across all apps, before it can be used to compare kernels;
 until then, treat its Polaris numbers as a session worst case.
 
+### Post-fix interleaved comparison — 2026-12-04 23:56
+
+All five apps in the same window, 3 reps, c=10, 10 s each. Polaris and Laravel
+session directories were cleared first; host load was 1.23 at the start. This is
+the cross-framework table used in the README.
+
+| App | `/health` | `/items` | `/page` |
+|---|---:|---:|---:|
+| raw | 1,744 | 862 | 836 |
+| slim | 831 | 603 | 630 |
+| **polaris** | **301** | **197** | **200** |
+| symfony | 349 | 207 | 292 |
+| laravel | 62.1 | 84.2 | 101 |
+
+RPS medians. p50: Polaris **25.0 / 51.5 / 46.8 ms**; Laravel **123 / 87.1 /
+92.0 ms**.
+
+Ratios with Polaris = 1:
+
+| App | `/health` | `/items` | `/page` |
+|---|---:|---:|---:|
+| raw | 5.8× | 4.4× | 4.2× |
+| slim | 2.8× | 3.1× | 3.2× |
+| symfony | 1.16× | 1.05× | 1.46× |
+| laravel | 0.21× | 0.43× | 0.51× |
+
+In the other direction: Polaris is **4.9× faster than Laravel on `/health`,
+2.3× on `/items` and 2.0× on `/page`**, and within 1.05–1.46× of Symfony.
+Symfony's edge on `/health` is mostly its lazy session: Polaris starts a session
+on every request, Symfony only when the app touches it. That is the next kernel
+optimization, not a benchmark error.
+
+The spread is still wide (Polaris `/health` 93.6–409.6; raw 1,158–2,628) because
+the shared host warmed up during the run. Medians, not peaks. The controlled A/B
+in the previous section remains the clean measurement of the translation fix.
+
 ## What this does not prove
 
 - **It is not a capacity number for production.** One host, loopback, no TLS,

@@ -7,6 +7,24 @@ Secure by default, updatable without merging code, and small enough to run on a
 
 ---
 
+## Performance
+
+**Up to 4× faster than Laravel** — about 5× on a JSON route and 2× on a
+rendered page — and in the same range as Symfony on the same benchmark
+(same PHP-FPM, same MySQL, production caches on).
+
+Bare Slim is faster (~3×) because it has none of the auth, sessions, i18n, CSRF
+or security headers that Polaris runs on every request; a full-stack framework
+pays for those. The numbers, the hardware and the caveats are in
+[`bench/RESULTS.md`](bench/RESULTS.md). Replicate them with
+[`bench/README.md`](bench/README.md):
+
+```bash
+bench/setup.sh && bench/run.sh
+```
+
+---
+
 ## Start with a prompt
 
 Paste this into OpenCode, Claude Code, Cursor or any agent that can read your
