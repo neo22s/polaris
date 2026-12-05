@@ -40,7 +40,7 @@ const POLARIS_INSTALLER_VERSION = '0.2.5';
 const POLARIS_RELEASE_URL = 'https://github.com/neo22s/polaris/releases/latest/download/polaris-site.zip';
 
 /* SHA-256 of the published archive. A mismatch aborts before extraction. */
-const POLARIS_RELEASE_SHA256 = '9f261acae5363a8dd3fca4e40adda1f25823ba5d4ffdf44e49c6981a1c0f930c';
+const POLARIS_RELEASE_SHA256 = 'd8addd90f63dbb6bd7778b1729e689acea33b4be902340caa1a5fd631bc93bc2';
 
 /* The file that marks a site as installed. */
 const POLARIS_LOCK = 'var/installed';

@@ -30,6 +30,9 @@ All notable changes to Polaris are recorded here. The format follows
 
 ### Security
 
+- **PHPMailer and Twig updated for the 2026-12-04 advisories.** PHPMailer
+  7.4.1 and Twig 3.31.1 in the kernel and starter locks;
+  `composer audit --no-dev` is clean.
 - **Private files are refused even without mod_rewrite.** The root `.htaccess`
   (kernel and starter) adds a `FilesMatch` deny for `.sql`, `.env`, `.twig`,
   `.log`, `.lock`, `.neon` and friends plus `MANIFEST.json`, independent of the
