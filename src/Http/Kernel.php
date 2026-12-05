@@ -62,7 +62,7 @@ use Twig\Environment;
  */
 final class Kernel
 {
-    public const VERSION = '0.2.4';
+    public const VERSION = '0.2.5';
 
     /**
      * @param string $root Site root (the directory holding index.php).
@@ -183,6 +183,12 @@ final class Kernel
             Cache::class => static fn (): Cache => new Cache(
                 (string) $settings['cache']['path'],
                 (bool) $settings['cache']['enabled'],
+            ),
+            // Read-through cache for the admin overrides: a page must not open
+            // a database connection just to translate its layout.
+            TranslationRepository::class => static fn (ContainerInterface $c): TranslationRepository => new TranslationRepository(
+                $c->get(Database::class),
+                $c->get(Cache::class),
             ),
 
             // Admin-edited translations sit on top of the language files.

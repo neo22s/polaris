@@ -48,6 +48,23 @@ final class SiteBuilder
         'CONTRIBUTING.md',
     ];
 
+    /**
+     * Directories of a release that are never web content.
+     *
+     * The root .htaccess already refuses them with mod_rewrite. Each also gets
+     * its own deny-all .htaccess, so a host where the rewrite rules are lost,
+     * overridden or not supported still never serves a migration, a template,
+     * a log or a vendor file.
+     */
+    public const PRIVATE_DIRECTORIES = [
+        'app', 'bin', 'config', 'database', 'kernel', 'resources', 'tests', 'themes', 'var', 'vendor',
+    ];
+
+    public const DENY_ALL = "# Not web content. The root .htaccess blocks this directory too; this file\n"
+        . "# keeps it blocked if the rewrite rules are lost or mod_rewrite is off.\n"
+        . "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n"
+        . "<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n";
+
     /** Entries copied into the staging tree. */
     private const SOURCES = [
         '.htaccess',
@@ -133,7 +150,36 @@ final class SiteBuilder
             );
         }
 
+        self::protectPrivateDirectories($staging);
+
         return $staging;
+    }
+
+    /**
+     * Write a deny-all .htaccess into every private directory that exists.
+     * An .htaccess the site already ships there is left alone.
+     *
+     * @return array<int,string> the directories that received one
+     */
+    public static function protectPrivateDirectories(string $root): array
+    {
+        $written = [];
+
+        foreach (self::PRIVATE_DIRECTORIES as $directory) {
+            $path = rtrim($root, '/') . '/' . $directory;
+
+            if (!is_dir($path) || is_link($path) || is_file($path . '/.htaccess')) {
+                continue;
+            }
+
+            if (file_put_contents($path . '/.htaccess', self::DENY_ALL) === false) {
+                throw new RuntimeException('Could not protect ' . $directory . '/.');
+            }
+
+            $written[] = $directory;
+        }
+
+        return $written;
     }
 
     /**

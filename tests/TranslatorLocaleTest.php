@@ -112,11 +112,38 @@ final class TranslatorLocaleTest extends TestCase
         $this->assertSame('Hello $1 ${1} $& \\1!', $translator->trans('hi', ['name' => '$1 ${1} $& \\1']));
     }
 
+    public function testSettingTheLocaleDoesNotLoadOverridesUntilAStringIsNeeded(): void
+    {
+        $calls = 0;
+        $translator = $this->translator(
+            ['en'],
+            ['en' => $this->messages(['common.save' => 'Save'])],
+            static function (string $locale) use (&$calls): array {
+                $calls++;
+
+                return ['common.save' => 'Stored'];
+            },
+        );
+
+        // The helper already called setLocale() once; from here on, only a
+        // translation lookup may touch the overrides loader.
+        $calls = 0;
+        $translator->setLocale('en');
+        $this->assertSame(0, $calls, 'setLocale() must not query overrides.');
+
+        $this->assertTrue($translator->has('common.save'));
+        $this->assertSame(1, $calls, 'has() loads the overrides once.');
+
+        $this->assertSame('Stored', $translator->trans('common.save'));
+        $this->assertSame(1, $calls, 'trans() reuses what has() loaded.');
+    }
+
     /**
      * @param array<int,string> $locales
      * @param array<string,array<string,string>> $files
+     * @param (\Closure(string):array<string,string>)|null $overrides
      */
-    private function translator(array $locales, array $files): Translator
+    private function translator(array $locales, array $files, ?\Closure $overrides = null): Translator
     {
         $directory = sys_get_temp_dir() . '/polaris_lang_' . bin2hex(random_bytes(4));
 
@@ -133,7 +160,7 @@ final class TranslatorLocaleTest extends TestCase
             );
         }
 
-        $translator = new Translator($directory, 'en', null, $locales);
+        $translator = new Translator($directory, 'en', $overrides, $locales);
         $translator->setLocale('en');
 
         return $translator;

@@ -59,7 +59,16 @@ header('Content-Type: text/plain; charset=utf-8');
 require \$root . '/vendor/autoload.php';
 
 try {
-    \$settings = require \$root . '/config/settings.php';
+    // The same configuration the site boots with: .env first, then the kernel
+    // defaults with the site's overrides on top. A site's settings.php only
+    // holds what differs from the defaults (usually not 'db'), so reading it
+    // alone leaves the runner without a database.
+    Polaris\\Support\\Env::load(\$root . '/.env');
+    \$kernelRoot = is_dir(\$root . '/kernel/config') ? \$root . '/kernel' : \$root;
+    \$settings = Polaris\\Support\\Config::merge(
+        require \$kernelRoot . '/config/defaults.php',
+        is_file(\$root . '/config/settings.php') ? require \$root . '/config/settings.php' : [],
+    );
     \$db = new Polaris\\Support\\Database(\$settings['settings']['db']);
     \$migrations = json_decode((string) base64_decode({$migrationsLiteral}, true), true);
 

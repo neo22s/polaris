@@ -1,0 +1,4 @@
+app,scenario,concurrency,reps,rps,rps_min,rps_max,rpm,avg_ms,p50,p90,p99,cpu_pct,errors,non2xx
+symfony,health,10,3,241.7,169.1,405.5,14502,69.96,28.81,182.99,509.13,161.3,0,0
+symfony,items,10,3,265.0,198.4,273.5,15900,46.17,24.37,87.73,269.44,177.7,0,0
+symfony,page,10,3,196.3,50.0,234.0,11778,60.08,55.36,119.61,298.93,171.9,0,0

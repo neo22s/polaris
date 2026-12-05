@@ -93,6 +93,22 @@ composer smoke
 A kernel change is done when the kernel suite and the site smoke test both pass.
 See `CONTRIBUTING.md`, "Prove it on a real site".
 
+## Performance benchmarks
+
+`bench/` is an opt-in harness for throughput and latency comparisons against
+Slim, Symfony, Laravel and raw PHP. It is **not** part of `composer check`: it
+installs two frameworks, needs nginx, php-fpm, `wrk` and MySQL, and takes
+minutes. It is, however, the only accepted way to publish a performance number.
+
+```bash
+bench/setup.sh   # once: database + five apps under bench/.work/
+bench/run.sh     # start nginx/php-fpm, run the matrix, stop
+```
+
+See `bench/README.md` for the protocol and fairness rules, and
+`bench/RESULTS.md` for the reference run with its hardware, software and
+caveats.
+
 ## Continuous integration
 
 `.github/workflows/tests.yml` runs three jobs on every push and pull request:

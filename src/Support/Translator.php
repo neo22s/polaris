@@ -68,9 +68,9 @@ final class Translator
         }
 
         $this->locale = $this->default;
-        // Nothing is read here: setLocale() loads right after construction in
-        // every request, and reading in the constructor as well made that a
-        // second file and a second overrides query.
+        // Nothing is read here: the first trans() or has() loads the locale.
+        // A route that never translates (a health check, a JSON API) must not
+        // pay for the language file or the overrides query.
         self::$instance = $this;
     }
 
@@ -114,8 +114,10 @@ final class Translator
     public function setLocale(string $locale): void
     {
         $this->locale = $this->supports($locale) ? strtolower($locale) : $this->default;
-        $this->messages = $this->load($this->locale);
-        $this->loaded = true;
+        // Lazy on purpose: a JSON route that never calls t() must not open a
+        // database connection to load the admin translation overrides.
+        $this->messages = [];
+        $this->loaded = false;
     }
 
     /**
@@ -188,6 +190,8 @@ final class Translator
 
     public function has(string $key): bool
     {
+        $this->ensureLoaded();
+
         if (isset($this->messages[$key])) {
             return true;
         }

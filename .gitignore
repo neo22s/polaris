@@ -21,4 +21,5 @@ deploy-*.zip
 .deploy.env
 
 .DS_Store
+._*
 *.log

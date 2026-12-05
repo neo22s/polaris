@@ -1,0 +1,4 @@
+app,scenario,concurrency,reps,rps,rps_min,rps_max,rpm,avg_ms,p50,p90,p99,cpu_pct,errors,non2xx
+polaris,health,10,3,293.5,233.3,317.7,17610,35.35,22.86,70.08,97.14,192.4,0,0
+polaris,items,10,3,254.6,227.4,283.8,15276,42.37,25.19,78.22,169.72,187.4,0,0
+polaris,page,10,3,188.8,176.3,259.9,11328,57.28,59.64,104.57,221.17,179.3,0,0

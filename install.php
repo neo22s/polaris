@@ -24,7 +24,7 @@ declare(strict_types=1);
  *   paths, backslashes and an unexpected checksum all abort the install.
  */
 
-const POLARIS_INSTALLER_VERSION = '0.2.4';
+const POLARIS_INSTALLER_VERSION = '0.2.5';
 
 /*
  * Set these before uploading.

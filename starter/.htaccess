@@ -10,12 +10,25 @@ Options -Indexes
 
     RewriteRule ^(app|kernel|config|database|resources|var|bin|tests|vendor|themes)/ - [F,L]
     RewriteRule (^|/)\.(?!well-known) - [F,L]
-    RewriteRule ^(composer\.(json|lock)|README\.md|AGENTS\.md|LICENSE|phpunit\.xml.*)$ - [F,L]
+    RewriteRule ^(composer\.(json|lock)|MANIFEST\.json|README\.md|AGENTS\.md|LICENSE|VERSION|phpunit\.xml.*)$ - [F,L]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
+
+# Second line of defence, independent of mod_rewrite: files that are never web
+# content, wherever they are. A migration, a template, an env file or a log
+# served as text leaks the schema, the code or a secret.
+<FilesMatch "(?i)\.(sql|env|ini|log|sh|bak|old|orig|swp|dist|neon|twig|lock)$|^(composer\.json|MANIFEST\.json|phpunit\.xml|phpstan\.neon)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
 
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"

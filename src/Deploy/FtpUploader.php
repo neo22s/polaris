@@ -167,7 +167,10 @@ final class FtpUploader
 
         // The runner deletes itself, but the copy is removed from here too: if
         // that failed, a script carrying the deploy token would stay online.
-        $removed = ftp_delete($connection, $this->remoteRoot . '/' . $name);
+        // A runner that already removed itself is the normal case, not a
+        // failure: only a file that is still there is.
+        $path = $this->remoteRoot . '/' . $name;
+        $removed = @ftp_delete($connection, $path) || @ftp_size($connection, $path) === -1;
 
         if (!$removed) {
             $message .= ' Delete ' . $name . ' from the server manually: it holds the deploy token.';
