@@ -24,7 +24,7 @@ declare(strict_types=1);
  *   paths, backslashes and an unexpected checksum all abort the install.
  */
 
-const POLARIS_INSTALLER_VERSION = '0.2.5';
+const POLARIS_INSTALLER_VERSION = '0.2.6';
 
 /*
  * Set these before uploading.
@@ -40,7 +40,7 @@ const POLARIS_INSTALLER_VERSION = '0.2.5';
 const POLARIS_RELEASE_URL = 'https://github.com/neo22s/polaris/releases/latest/download/polaris-site.zip';
 
 /* SHA-256 of the published archive. A mismatch aborts before extraction. */
-const POLARIS_RELEASE_SHA256 = 'd8addd90f63dbb6bd7778b1729e689acea33b4be902340caa1a5fd631bc93bc2';
+const POLARIS_RELEASE_SHA256 = 'a78c1a6ae3ce9165fc182a6e9d5eee953e0fe27fa6762b4a69671edb18486cb8';
 
 /* The file that marks a site as installed. */
 const POLARIS_LOCK = 'var/installed';
