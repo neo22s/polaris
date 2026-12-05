@@ -12,6 +12,9 @@ method and the scripts are in [`README.md`](README.md). Raw CSVs are in
 
 ## TL;DR
 
+Latest idle-host run (2026-12-05): **334 / 232 / 242 req/s** on `/health`,
+`/items` and `/page`; see the idle-host section below.
+
 On this machine, at 10 concurrent connections:
 
 | Question | Answer |
@@ -326,8 +329,9 @@ until then, treat its Polaris numbers as a session worst case.
 ### Post-fix interleaved comparison — 2026-12-04 23:56
 
 All five apps in the same window, 3 reps, c=10, 10 s each. Polaris and Laravel
-session directories were cleared first; host load was 1.23 at the start. This is
-the cross-framework table used in the README.
+session directories were cleared first; host load was 1.23 at the start. The
+idle-host rerun below is the table the README quotes; this pass is kept as the
+noisier counterpart.
 
 | App | `/health` | `/items` | `/page` |
 |---|---:|---:|---:|
@@ -358,6 +362,42 @@ optimization, not a benchmark error.
 The spread is still wide (Polaris `/health` 93.6–409.6; raw 1,158–2,628) because
 the shared host warmed up during the run. Medians, not peaks. The controlled A/B
 in the previous section remains the clean measurement of the translation fix.
+
+### Idle-host interleaved rerun — 2026-12-05 07:26
+
+Same protocol, host load **0.98**, Polaris and Laravel sessions cleared first.
+This is the cleanest full comparison so far and the one the README quotes.
+
+| App | `/health` | `/items` | `/page` |
+|---|---:|---:|---:|
+| raw | 1,540 | 525 | 487 |
+| slim | 968 | 521 | 287 |
+| **polaris** | **334** | **232** | **242** |
+| symfony | 333 | 248 | 147 |
+| laravel | 151 | 122 | 65.1 |
+
+RPS medians. p50: Polaris **22.4 / 34.8 / 29.2 ms**; Laravel **69.0 / 77.3 /
+95.6 ms**.
+
+Ratios with Polaris = 1:
+
+| App | `/health` | `/items` | `/page` |
+|---|---:|---:|---:|
+| raw | 4.6× | 2.3× | 2.0× |
+| slim | 2.9× | 2.3× | 1.19× |
+| symfony | 1.00× | 1.07× | 0.61× |
+| laravel | 0.45× | 0.53× | 0.27× |
+
+In the other direction: Polaris is **2.2× faster than Laravel on `/health`,
+1.9× on `/items` and 3.7× on `/page`**; it is at parity with Symfony on JSON
+and **1.6× faster on the rendered page**. The page scenario is where the
+kernel's fixed cost is amortised: Polaris is within 16 % of bare Slim there,
+against 2.9× on the trivial JSON route.
+
+The session caveat still applies (Polaris and Laravel start one; Symfony's is
+lazy), and run-to-run variance is real: the previous interleaved pass had
+Polaris at 301/197/200 and Laravel at 62/84/101. Treat the pairs as the same
+order of magnitude, not as exact multipliers.
 
 ## What this does not prove
 
