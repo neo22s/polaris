@@ -77,7 +77,7 @@ Polaris makes them requirements:
 | **AI-native** | `AGENTS.md` is the contract an agent must follow. The scaffolder, the API layer and `composer check` make the correct shape the easy shape. |
 | **Secure by default** | CSRF on every state-changing request, prepared statements everywhere, single-use hashed magic links, upload re-encoding, CSP and security headers. |
 | **Updatable** | `kernel/` is read-only and replaced on upgrade. Your `app/` is never merged. |
-| **Tested** | 191 kernel tests. A bug fix ships with the test that failed first. |
+| **Tested** | 200 kernel tests. A bug fix ships with the test that failed first. |
 | **Self-contained** | 19 runtime packages, ~4.5 MB of runtime vendor in a release (a dev checkout is larger), file cache instead of Redis, MySQL only. |
 | **Portable** | Zip + installer, or incremental FTP deploy. Works where SSH does not exist. |
 
@@ -177,7 +177,7 @@ See [`docs/DEPLOY.md`](docs/DEPLOY.md).
 ## Versioning
 
 ```bash
-php bin/version.php              # 0.2.0
+php bin/version.php              # 0.2.5
 php bin/version.php bump minor   # writes VERSION and Kernel::VERSION together
 ```
 
@@ -211,6 +211,7 @@ will not be declared until a second real site runs on the kernel.
 | [`docs/RECIPES.md`](docs/RECIPES.md) | Add a page, an email, a theme, a setting |
 | [`docs/UPGRADING.md`](docs/UPGRADING.md) | How a site moves to a newer kernel |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | What is done and what is next |
+| [`bench/README.md`](bench/README.md) | Reproduce the performance comparison |
 
 ## Repository layout
 
@@ -222,6 +223,7 @@ kernel (this repository)
   database/       core SQL upgrades
   bin/            lint, migrate, package, deploy, version, kernel, make, cron
   docs/           the reference
+  bench/          performance benchmark and measured results (dev only)
   starter/        a complete site: auth, admin, API, /setup, AGENTS.md, AI prompt
   install.php     the one-file installer
 ```
@@ -237,7 +239,7 @@ composer stan     # PHPStan level 6 over src/
 composer check    # syntax lint + PHPStan + PHPUnit — the only gate
 ```
 
-183 tests run with no services at all. 8 need MySQL (the migration runner, the
+189 tests run with no services at all. 11 need MySQL (the migration runner, the
 rate limiter and the magic-link race) and skip with a message when it is absent,
 so a fresh clone is green out of the box. CI sets
 `POLARIS_REQUIRE_INTEGRATION=1`, which turns that skip into a failure: a
