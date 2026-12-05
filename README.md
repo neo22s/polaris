@@ -2,6 +2,8 @@
 
 **Build a real website with AI — on your own hosting.**
 
+**Website and docs:** [neo22s.github.io/polaris-web](https://neo22s.github.io/polaris-web/)
+
 Describe it. The AI builds it. Polaris keeps it secure, fast and easy to update.
 
 **Up to 4× faster than Laravel** and in the same league as Symfony, with a
