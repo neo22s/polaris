@@ -58,6 +58,21 @@ Cursor or similar.
 The agent writes the code; you approve the plan. The tests and the conventions in
 `AGENTS.md` are what keep it honest when the agent gets something wrong.
 
+## Install as a skill
+
+If your agent supports skills (Claude Code, Codex, OpenCode), install Polaris as
+a skill instead of pasting the prompt:
+
+```bash
+npx skills add neo22s/polaris -g
+```
+
+Then tell the agent what to build. The skill covers the install, the `AGENTS.md`
+contract, `composer check` and the deploy. If you ask for a designed interface,
+it recommends Hallmark and asks before installing it.
+
+Source: [`skills/polaris/SKILL.md`](skills/polaris/SKILL.md).
+
 ## Start with a prompt
 
 Paste this into OpenCode, Claude Code, Cursor or any agent that can read your
@@ -126,7 +141,9 @@ app/      your product
 ```
 
 One `composer.json`, two namespaces, no class shadowing. Extension points are
-documented in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+documented in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). The repository also
+ships `skills/polaris/SKILL.md`; install it with
+`npx skills add neo22s/polaris -g`.
 
 **Commands.**
 
@@ -157,7 +174,8 @@ changes. `CHANGELOG.md` must have an entry for the version.
 [Install](docs/INSTALL.md) · [Deploy](docs/DEPLOY.md) ·
 [Testing](docs/TESTING.md) · [Recipes](docs/RECIPES.md) ·
 [Adding a language](docs/ADDING-A-LANGUAGE.md) · [Upgrading](docs/UPGRADING.md) ·
-[Roadmap](docs/ROADMAP.md) · [Benchmark](bench/README.md).
+[Roadmap](docs/ROADMAP.md) · [Benchmark](bench/README.md) ·
+[Agent skill](skills/polaris/SKILL.md).
 
 ## License
 

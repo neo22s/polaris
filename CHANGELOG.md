@@ -4,6 +4,15 @@ All notable changes to Polaris are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Polaris is installable as an agent skill.** `npx skills add neo22s/polaris -g`
+  installs `skills/polaris/SKILL.md`, which covers the install, the `AGENTS.md`
+  contract, `composer check` and the deploy. When a user asks for a designed
+  interface, it recommends Hallmark and asks before installing it.
+
 ## [0.2.5] - 2026-12-04
 
 ### Performance
