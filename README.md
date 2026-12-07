@@ -1,13 +1,14 @@
 # Polaris
 
-**Build a real website with AI — on your own hosting.**
+**Build a real website with AI — on standard shared hosting.**
 
 **Website and docs:** [neo22s.github.io/polaris-web](https://neo22s.github.io/polaris-web/)
 
 Describe it. The AI builds it. Polaris keeps it secure, fast and easy to update.
 
 **Up to 4× faster than Laravel** and in the same league as Symfony, with a
-fraction of the moving parts. No Node, no Docker, no Composer on the server.
+fraction of the moving parts. It runs on any standard shared host: PHP 8.1+,
+MySQL and FTP. No SSH, Docker, Node or Composer on the server.
 
 [Start with a prompt](#start-with-a-prompt) · [What you get](#what-you-get) ·
 [Performance](#performance) · [For developers](#for-developers)
@@ -17,7 +18,8 @@ fraction of the moving parts. No Node, no Docker, no Composer on the server.
 ## A website you own
 
 Most AI website builders keep your site inside their platform. Polaris gives you
-a normal PHP site on your own hosting: your code, your domain, your data. No
+a normal PHP site on your own shared hosting: your code, your domain, your
+data. No
 subscription, no lock-in.
 
 It is a starter kit. The boring parts are already solved — login, security,
@@ -156,9 +158,10 @@ php bin/package.php --site=...  # release zip without dev dependencies
 php bin/deploy.php --upload     # test gate → package → FTP → pending SQL
 ```
 
-**Requirements.** PHP 8.1+ with `pdo_mysql`, `mbstring`, `json`; `gd` and `intl`
-recommended; MySQL 5.7+/MariaDB 10.2+; Apache with `mod_rewrite` (nginx snippet
-in the docs).
+**Requirements.** A standard shared host with PHP 8.1+ (`pdo_mysql`, `mbstring`,
+`json`; `gd` and `intl` recommended), MySQL 5.7+/MariaDB 10.2+ and FTP. Apache
+or LiteSpeed use the bundled `.htaccess`; nginx has a snippet in the docs. No
+SSH, Docker, Node or Composer on the server.
 
 **Testing.** 200 tests; `composer check` is the only gate. 189 run with no
 services, 11 need MySQL and skip when it is absent. CI sets
