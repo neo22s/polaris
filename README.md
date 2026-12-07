@@ -1,6 +1,6 @@
 # Polaris
 
-**Build a real website with AI — on standard shared hosting.**
+**Build a real web app with AI — on standard shared hosting.**
 
 **Website and docs:** [neo22s.github.io/polaris-web](https://neo22s.github.io/polaris-web/)
 
@@ -15,12 +15,12 @@ MySQL and FTP. No SSH, Docker, Node or Composer on the server.
 
 ---
 
-## A website you own
+## An app you own
 
 Most AI website builders keep your site inside their platform. Polaris gives you
-a normal PHP site on your own shared hosting: your code, your domain, your
-data. No
-subscription, no lock-in.
+a normal PHP app on your own shared hosting: your code, your domain, your data.
+No subscription, no lock-in. It is not only for websites: dashboards, client
+portals, internal tools and SaaS fit the same base.
 
 It is a starter kit. The boring parts are already solved — login, security,
 forms, uploads, translations, API, deployment — and an AI agent builds your
@@ -83,7 +83,7 @@ Paste this into OpenCode, Claude Code, Cursor or any agent that can read your
 files:
 
 ```text
-Install Polaris (https://github.com/neo22s/polaris) and build me a website.
+Install Polaris (https://github.com/neo22s/polaris) and build me a web app.
 
 Read AGENTS.md first: it is the contract you must follow here. Then read
 docs/AI-PROMPT.md and follow it exactly:

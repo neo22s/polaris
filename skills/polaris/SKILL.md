@@ -1,6 +1,6 @@
 ---
 name: polaris
-description: "Build, install, upgrade or deploy a website with Polaris, the AI-native PHP starter kit for shared hosting. Use when the user names Polaris or wants a full-stack PHP site built with an AI agent."
+description: "Build, install, upgrade or deploy a web app or website with Polaris, the AI-native PHP starter kit for shared hosting. Use when the user names Polaris or wants a full-stack PHP app built with an AI agent."
 argument-hint: "<what to build>"
 metadata:
   opencode/slash: "true"
