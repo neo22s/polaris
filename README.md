@@ -29,8 +29,9 @@ product on top.
 ## Who is it for?
 
 - **People with an idea, not necessarily programmers.** If you can describe the
-  site and answer an agent's questions, you can build it. You do not need to
-  write PHP.
+  app and answer an agent's questions, you can build it. You do not need to
+  write PHP: the agent follows the same standards a senior team would use, so you
+  get clean, tested, documented code.
 - **Developers** who want a small, secure base without merging a framework on
   every upgrade.
 - **Small projects** that should run on a €5 shared hosting plan, without Docker,
@@ -48,6 +49,7 @@ Cursor or similar.
 | **Secure by default** | Magic-link login, CSRF on forms, prepared SQL, validated uploads, security headers. |
 | **Easy updates** | The framework lives in `kernel/` and is replaced on upgrade; your code in `app/` is never merged. |
 | **AI-ready** | `AGENTS.md` is the contract the agent follows; `composer check` runs the tests before anything ships. |
+| **Professional by default** | Clean code, DRY, typed PHP 8.1+, PSR-12, 200 tests, PHPStan level 6, docs and conventions. |
 | **Fast** | Up to 4× faster than Laravel and in the same league as Symfony ([benchmark](#performance)). |
 | **Cheap to run** | PHP + MySQL, file cache, no Redis, no Node, no Docker. |
 | **No lock-in** | MIT licensed. The code is yours. |
